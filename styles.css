@@ -616,6 +616,7 @@ nav.scrolled {
     text-transform: uppercase;
     transition: color 0.4s ease;
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     font-weight: 300;
 }
@@ -632,11 +633,13 @@ nav.scrolled {
     z-index: -1;
 }
 
-.cta-button:hover::before {
+.cta-button:hover::before,
+.cta-button:focus-visible::before {
     left: 0;
 }
 
-.cta-button:hover {
+.cta-button:hover,
+.cta-button:focus-visible {
     color: var(--black);
 }
 
@@ -1334,7 +1337,7 @@ footer {
     transform: translateY(0);
 }
 /* Restore full hover transitions once GSAP reveal finishes */
-.revealed {
+.revealed:not(.cta-button) {
     transition: all 0.3s ease;
 }
 

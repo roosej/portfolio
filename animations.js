@@ -20,7 +20,7 @@ if (title && !reduceMotion) {
     gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.hero-title .char', { yPercent: 110, opacity: 0, rotateX: -60, duration: 1.1, stagger: 0.04 })
         .from('.hero-subtitle', { y: 20, opacity: 0, duration: 0.9 }, '-=0.6')
-        .from('.cta-button', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
+        .from('.hero .cta-button', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
         .from('nav', { y: -30, opacity: 0, duration: 0.8 }, '-=0.8');
 }
 
@@ -439,7 +439,7 @@ if (!reduceMotion) {
     reveal('.contact-content > *', { stagger: 0.1 }, '.contact-content');
 
     // magnetic CTA
-    const cta = document.querySelector('.cta-button');
+    const cta = document.querySelector('.hero .cta-button');
     if (window.matchMedia('(hover: hover)').matches) {
     const xTo = gsap.quickTo(cta, 'x', { duration: 0.4, ease: 'power3' });
     const yTo = gsap.quickTo(cta, 'y', { duration: 0.4, ease: 'power3' });
